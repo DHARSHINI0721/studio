@@ -5,7 +5,7 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { useForm } from 'react-hook-form';
 import { z } from 'zod';
 import { IndianRupee, Percent, Calendar, RefreshCcw, Lightbulb, PieChart, LoaderCircle } from 'lucide-react';
-import { Pie, PieChart as RechartsPieChart } from 'recharts';
+import { Pie, PieChart as RechartsPieChart, Cell } from 'recharts';
 
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
@@ -246,24 +246,18 @@ export function FDCalculatorCard() {
                         </div>
                     </div>
                     <div>
-                    {isClient && <ChartContainer config={chartConfig} className="mx-auto aspect-square h-[250px]">
-                      <RechartsPieChart>
-                        <ChartTooltip cursor={false} content={<ChartTooltipContent hideLabel indicator="dot" />} />
-                        <Pie data={chartData} dataKey="value" nameKey="name" innerRadius={60} strokeWidth={5}>
-                           {chartData.map((entry, index) => (
-                            <g key={`cell-${index}`}>
-                              <defs>
-                                <linearGradient id={`gradient-${entry.name}`} x1="0" y1="0" x2="0" y2="1">
-                                  <stop offset="0%" stopColor={entry.fill} stopOpacity={0.4} />
-                                  <stop offset="100%" stopColor={entry.fill} stopOpacity={1} />
-                                </linearGradient>
-                              </defs>
-                              <path fill={`url(#gradient-${entry.name})`} d={(RechartsPieChart.getDerivedStateFromProps({data: chartData}, {activeIndex: 0}) as any).data[index].path} />
-                            </g>
-                          ))}
-                        </Pie>
-                      </RechartsPieChart>
-                    </ChartContainer>}
+                    {isClient && (
+                      <ChartContainer config={chartConfig} className="mx-auto aspect-square h-[250px]">
+                        <RechartsPieChart>
+                          <ChartTooltip cursor={false} content={<ChartTooltipContent hideLabel indicator="dot" />} />
+                          <Pie data={chartData} dataKey="value" nameKey="name" innerRadius={60} strokeWidth={5}>
+                            {chartData.map((entry, index) => (
+                              <Cell key={`cell-${index}`} fill={entry.fill} />
+                            ))}
+                          </Pie>
+                        </RechartsPieChart>
+                      </ChartContainer>
+                    )}
                     </div>
                 </CardContent>
                 </>
