@@ -4,7 +4,7 @@ import { useState } from 'react';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useForm } from 'react-hook-form';
 import { z } from 'zod';
-import { IndianRupee, Percent, CalendarYears, RefreshCcw, Lightbulb, PieChart, LoaderCircle } from 'lucide-react';
+import { IndianRupee, Percent, Calendar, RefreshCcw, Lightbulb, PieChart, LoaderCircle } from 'lucide-react';
 import { Pie, PieChart as RechartsPieChart } from 'recharts';
 
 import { Button } from '@/components/ui/button';
@@ -175,7 +175,7 @@ export function FDCalculatorCard() {
                   <FormItem>
                     <FormLabel>Tenure (in years)</FormLabel>
                      <div className="relative">
-                      <CalendarYears className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
+                      <Calendar className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
                       <FormControl>
                         <Input type="number" step="0.5" placeholder="5" className="pl-10" {...field} />
                       </FormControl>
