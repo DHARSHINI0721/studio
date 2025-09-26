@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useForm } from 'react-hook-form';
 import { z } from 'zod';
@@ -51,7 +51,12 @@ const chartConfig = {
 export function FDCalculatorCard() {
   const [result, setResult] = useState<CalculationResult | null>(null);
   const [aiTips, setAiTips] = useState({ loading: false, data: null as string | null, error: null as string | null });
+  const [isClient, setIsClient] = useState(false);
   const { toast } = useToast();
+
+  useEffect(() => {
+    setIsClient(true);
+  }, []);
 
   const form = useForm<FormValues>({
     resolver: zodResolver(formSchema),
@@ -241,7 +246,7 @@ export function FDCalculatorCard() {
                         </div>
                     </div>
                     <div>
-                    <ChartContainer config={chartConfig} className="mx-auto aspect-square h-[250px]">
+                    {isClient && <ChartContainer config={chartConfig} className="mx-auto aspect-square h-[250px]">
                       <RechartsPieChart>
                         <ChartTooltip cursor={false} content={<ChartTooltipContent hideLabel indicator="dot" />} />
                         <Pie data={chartData} dataKey="value" nameKey="name" innerRadius={60} strokeWidth={5}>
@@ -258,7 +263,7 @@ export function FDCalculatorCard() {
                           ))}
                         </Pie>
                       </RechartsPieChart>
-                    </ChartContainer>
+                    </ChartContainer>}
                     </div>
                 </CardContent>
                 </>
